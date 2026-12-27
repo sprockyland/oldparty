@@ -152,7 +152,9 @@
     }
 
     input[type="text"],
-    select {
+    input[type="number"],
+    select,
+    textarea {
       width: 100%;
       padding: 0.8rem 0.9rem;
       border-radius: 12px;
@@ -160,11 +162,19 @@
       background: rgba(12, 13, 16, 0.85);
       color: var(--text);
       font-size: 1rem;
+      font-family: inherit;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    input[type="text"]:focus,
-    select:focus {
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+      line-height: 1.45;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
       outline: none;
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.22);
@@ -243,39 +253,27 @@
       animation: fadeIn 0.25s ease-out;
     }
 
-    .radio-group {
+    .room-single-info {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .room-single-info strong {
+      color: var(--accent-2);
+    }
+
+    .room-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.65rem;
-      margin-top: 0.6rem;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
     }
 
-    .radio-pill {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      padding: 0.75rem 0.85rem;
-      border-radius: 10px;
-      cursor: pointer;
-      margin: 0;
-      font-weight: 500;
-      font-size: 0.92rem;
-      width: 100%;
-      min-width: 0;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .radio-pill:has(input:checked) {
-      border-color: var(--accent);
-      background: rgba(255, 107, 53, 0.14);
-    }
-
-    .radio-pill input[type="radio"] {
-      accent-color: var(--accent);
-      margin: 0;
-      flex-shrink: 0;
+    .room-grid label {
+      margin-top: 0;
+      font-size: 0.82rem;
+      color: #d1d5db;
     }
 
     button[type="submit"] {
@@ -359,7 +357,7 @@
         flex-direction: column;
         gap: 0;
       }
-      .radio-group {
+      .room-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -414,6 +412,9 @@
           </div>
         </div>
 
+        <label for="kontakt">Wie können wir dich erreichen? (E-Mail oder Handynummer)</label>
+        <input type="text" id="kontakt" name="Kontakt" placeholder="z. B. max@beispiel.de oder 0170 1234567" required>
+
         <label for="anzahl">Wie viele Personen schlagen insgesamt auf?</label>
         <select id="anzahl" name="Anzahl_Personen">
           <option value="1">1 (ich komme als einsamer Wolf)</option>
@@ -434,19 +435,31 @@
           </label>
 
           <div id="hotel-options" class="hotel-options hidden">
-            <label style="margin-top: 0;">Was für eine Koje darf's sein?</label>
-            <div class="radio-group">
-              <label class="radio-pill">
-                <input type="radio" name="Zimmertyp" value="Einzelzimmer">
-                <span>Einzelzimmer</span>
-              </label>
-              <label class="radio-pill">
-                <input type="radio" name="Zimmertyp" value="Doppelzimmer">
-                <span>Doppelzimmer</span>
-              </label>
+            <!-- Für 1 Person -->
+            <p id="single-room-info" class="room-single-info">
+              Für dich als einsamen Wolf notieren wir: <strong>1 Einzelzimmer</strong>.
+            </p>
+            <input type="hidden" id="single-room-input" name="Anzahl_Einzelzimmer_Solo" value="1" disabled>
+
+            <!-- Ab 2 Personen: Mengenabfrage -->
+            <div id="multi-room-fields" class="hidden">
+              <label style="margin-top: 0;">Wie viele Kojen braucht eure Truppe?</label>
+              <div class="room-grid">
+                <div>
+                  <label for="anzahl-ez">Einzelzimmer</label>
+                  <input type="number" id="anzahl-ez" name="Anzahl_Einzelzimmer" min="0" max="4" value="0">
+                </div>
+                <div>
+                  <label for="anzahl-dz">Doppelzimmer</label>
+                  <input type="number" id="anzahl-dz" name="Anzahl_Doppelzimmer" min="0" max="4" value="0">
+                </div>
+              </div>
             </div>
           </div>
         </div>
+
+        <label for="anmerkungen">Noch irgendwelche Anmerkungen oder Grüße?</label>
+        <textarea id="anmerkungen" name="Anmerkungen" placeholder="z. B. Allergien, Wunsch-Bier, oder wichtige Warnungen vorab …"></textarea>
 
         <div id="error-box" class="error-msg hidden"></div>
 
@@ -483,17 +496,54 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Dynamische Begleitpersonen
+    // DOM-Elemente
     const anzahlSelect = document.getElementById('anzahl');
     const container = document.getElementById('begleitungen-container');
     const hotelCheckbox = document.getElementById('hotel-bedarf');
     const hotelOptions = document.getElementById('hotel-options');
+    const singleRoomInfo = document.getElementById('single-room-info');
+    const singleRoomInput = document.getElementById('single-room-input');
+    const multiRoomFields = document.getElementById('multi-room-fields');
+    const anzahlEz = document.getElementById('anzahl-ez');
+    const anzahlDz = document.getElementById('anzahl-dz');
     const form = document.getElementById('party-form');
     const formWrapper = document.getElementById('form-wrapper');
     const successBox = document.getElementById('success-box');
     const errorBox = document.getElementById('error-box');
     const submitBtn = document.getElementById('submit-btn');
 
+    // Zimmer-Ansicht passend zu Checkbox & Personenanzahl aktualisieren
+    function updateHotelUI() {
+      const anzahl = parseInt(anzahlSelect.value, 10);
+
+      if (!hotelCheckbox.checked) {
+        hotelOptions.classList.add('hidden');
+        singleRoomInput.disabled = true;
+        anzahlEz.disabled = true;
+        anzahlDz.disabled = true;
+        return;
+      }
+
+      hotelOptions.classList.remove('hidden');
+
+      if (anzahl === 1) {
+        singleRoomInfo.classList.remove('hidden');
+        singleRoomInput.disabled = false;
+        multiRoomFields.classList.add('hidden');
+        anzahlEz.disabled = true;
+        anzahlDz.disabled = true;
+      } else {
+        singleRoomInfo.classList.add('hidden');
+        singleRoomInput.disabled = true;
+        multiRoomFields.classList.remove('hidden');
+        anzahlEz.disabled = false;
+        anzahlDz.disabled = false;
+        anzahlEz.max = anzahl;
+        anzahlDz.max = anzahl;
+      }
+    }
+
+    // Dynamische Begleitpersonen erzeugen
     anzahlSelect.addEventListener('change', () => {
       const anzahl = parseInt(anzahlSelect.value, 10);
       container.innerHTML = '';
@@ -516,22 +566,12 @@
         `;
         container.appendChild(box);
       }
+
+      updateHotelUI();
     });
 
-    // Hotel-Optionen ein-/ausblenden
-    hotelCheckbox.addEventListener('change', () => {
-      const radios = hotelOptions.querySelectorAll('input[type="radio"]');
-      if (hotelCheckbox.checked) {
-        hotelOptions.classList.remove('hidden');
-        radios[0].required = true;
-      } else {
-        hotelOptions.classList.add('hidden');
-        radios.forEach(r => {
-          r.checked = false;
-          r.required = false;
-        });
-      }
-    });
+    hotelCheckbox.addEventListener('change', updateHotelUI);
+    updateHotelUI();
 
     // Formspree AJAX Submit
     form.addEventListener('submit', async (event) => {
