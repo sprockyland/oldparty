@@ -345,8 +345,9 @@
       color: #e2e8f0;
     }
 
-    /* Submit Button */
-    button[type="submit"] {
+    /* Submit Button & Kalender Button */
+    button[type="submit"],
+    .ics-btn {
       width: 100%;
       margin-top: 1.85rem;
       padding: 1rem;
@@ -360,14 +361,19 @@
       cursor: pointer;
       transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
       box-shadow: 0 10px 28px rgba(245, 158, 11, 0.28);
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
     }
 
-    button[type="submit"]:hover {
+    button[type="submit"]:hover,
+    .ics-btn:hover {
       transform: translateY(-2px);
       box-shadow: 0 14px 34px rgba(251, 113, 133, 0.35);
     }
 
-    button[type="submit"]:active {
+    button[type="submit"]:active,
+    .ics-btn:active {
       transform: scale(0.98);
     }
 
@@ -394,6 +400,22 @@
 
     .success-box h2 {
       margin: 0 0 0.55rem;
+      color: #fcd34d;
+    }
+
+    .summary-card {
+      margin-top: 1.4rem;
+      padding: 1rem 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-align: left;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .summary-card strong {
       color: #fcd34d;
     }
 
@@ -546,10 +568,15 @@
       <div class="emoji">🍻</div>
       <h2>Sauber, du stehst auf der Liste!</h2>
       <p class="subtitle">Deine Anmeldung ist sicher bei uns gelandet. Jetzt heißt es: Vorfreude pflegen, Leber trainieren und den 26.06.2027 ab 17:00 Uhr fett im Kalender markieren.</p>
+      <div id="booking-summary" class="summary-card"></div>
+      <a id="download-ics" class="ics-btn" href="#" download="Party-vor-dem-Verfall-26-06-2027.ics">📅 Termin in Kalender speichern (.ics)</a>
     </div>
   </main>
 
   <script>
+    const LOCATION_WEBSITE = 'https://heide-am-wasser.de/?lang=de';
+    const LOCATION_MAPS = 'https://www.google.com/maps?sca_esv=c244231ce7edf9e6&sxsrf=AKL5yDh4mrEE2uwYnlljJwyuj1sUOICfIQ:1798456689201&iflsig=AHSINFcAAAAAazJTgXNwvD7g1QWtijc4bxK3Z-BmmNbw&gs_lp=Egdnd3Mtd2l6IgRoZWlkMgQQIxgnMggQLhiABBixAzIIEC4YgAQYsQMyCxAuGIAEGLEDGIMBMg4QLhiABBjHARivARiOBTIOEC4YgAQYsQMYxwEYrwEyDhAuGIAEGIoFGLEDGIMBMggQABiABBixAzILEAAYgAQYsQMYgwEyCxAuGIAEGLEDGIMBSIZhUMBJWKxQcAJ4AJABAJgBPaAB6gGqAQE0sAEAuAEByAEA-AEBmAIGoAKqAqgCCsICBxAjGOoCGCfCAhoQLhiABBiKBRiNBhixAxiDARjHARivARiOBcICDhAAGIAEGIoFGLEDGIMBwgIFEAAYgATCAhEQLhiABBixAxiDARjHARjRA8ICFBAuGIAEGLEDGIMBGMcBGK8BGI4FwgIOEAAYgAQYsQMYgwEYyQPCAg4QABiABBiKBRiSAxi4BMICCxAAGIAEGIoFGJIDmAMc4gMEGAAgXeIDBBgAIF7iAwQYACBf4gMEGAAgYOIDBBgAIGHiAwQYACBi8QVzzul1WC7IM5IHATagB4g7sgcBNLgHhwLCBwcyLTUuMC4xyAcxgAgB&um=1&ie=UTF-8&fb=1&gl=de&sa=X&geocode=Ka0COLStR6hHMSheSxYydtPf&daddr=Johannisthaler+Ch+87A,+12487+Berlin';
+
     // Live-Countdown bis 26.06.2027, 17:00 Uhr MESZ
     const partyDate = new Date('2027-06-26T17:00:00+02:00').getTime();
     function updateCountdown() {
@@ -579,6 +606,8 @@
     const form = document.getElementById('party-form');
     const formWrapper = document.getElementById('form-wrapper');
     const successBox = document.getElementById('success-box');
+    const bookingSummary = document.getElementById('booking-summary');
+    const downloadIcs = document.getElementById('download-ics');
     const errorBox = document.getElementById('error-box');
     const submitBtn = document.getElementById('submit-btn');
 
@@ -641,6 +670,89 @@
     hotelCheckbox.addEventListener('change', updateHotelUI);
     updateHotelUI();
 
+    function escapeIcsText(text) {
+      return String(text || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,')
+        .replace(/\r?\n/g, '\\n');
+    }
+
+    function buildIcsAndSummary(formData) {
+      const vorname = (formData.get('Hauptgast_Vorname') || '').trim();
+      const nachname = (formData.get('Hauptgast_Nachname') || '').trim();
+      const hauptgast = `${vorname} ${nachname}`.trim();
+      const anzahl = parseInt(formData.get('Anzahl_Personen') || '1', 10);
+      const begleiterAnzahl = Math.max(0, anzahl - 1);
+
+      const begleiterNamen = [];
+      for (let i = 1; i <= begleiterAnzahl; i++) {
+        const bv = (formData.get(`Begleitung_${i}_Vorname`) || '').trim();
+        const bn = (formData.get(`Begleitung_${i}_Nachname`) || '').trim();
+        const full = `${bv} ${bn}`.trim();
+        if (full) begleiterNamen.push(full);
+      }
+
+      // Zusammenfassung auf der Erfolgsseite
+      let summaryHtml = `
+        <strong>Angemeldet für:</strong> ${hauptgast}<br>
+        <strong>Personen gesamt:</strong> ${anzahl} (${begleiterAnzahl === 0 ? 'allein' : begleiterAnzahl + ' Begleitung' + (begleiterAnzahl > 1 ? 'en' : '')})
+      `;
+      if (begleiterNamen.length > 0) {
+        summaryHtml += `<br><strong>Begleitungen:</strong> ${begleiterNamen.join(', ')}`;
+      }
+      bookingSummary.innerHTML = summaryHtml;
+
+      // Beschreibung für den Kalendereintrag (.ics)
+      const descLines = [
+        'Die 119,5 Jahre Party von Sylvia und Jörg!',
+        'Start: 17:00 Uhr',
+        '',
+        'Location:',
+        'Wirtshaus Heide am Wasser',
+        'Johannisthaler Chaussee 87A, 12487 Berlin',
+        '',
+        `Website: ${LOCATION_WEBSITE}`,
+        `Google Routenplaner: ${LOCATION_MAPS}`,
+        '',
+        '--- Deine Anmeldung ---',
+        `Angemeldet durch: ${hauptgast}`,
+        `Anzahl Personen gesamt: ${anzahl}`,
+        `Anzahl Begleiter: ${begleiterAnzahl}`
+      ];
+      if (begleiterNamen.length > 0) {
+        descLines.push(`Begleiter: ${begleiterNamen.join(', ')}`);
+      }
+
+      const now = new Date();
+      const dtStamp = now.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const uid = `party-119-5-${Date.now()}@sylvia-und-joerg`;
+
+      // 26.06.2027 17:00 Uhr MESZ = 15:00 Uhr UTC (Ende offen, eingetragen bis 23:59 Uhr MESZ = 21:59 Uhr UTC)
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Sylvia und Joerg//Party vor dem Verfall//DE',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        `UID:${uid}`,
+        `DTSTAMP:${dtStamp}`,
+        'DTSTART:20270626T150000Z',
+        'DTEND:20270626T215900Z',
+        'SUMMARY:119\\,5 Jahre Party von Sylvia und Jörg',
+        'LOCATION:Wirtshaus Heide am Wasser\\, Johannisthaler Chaussee 87A\\, 12487 Berlin',
+        `DESCRIPTION:${escapeIcsText(descLines.join('\n'))}`,
+        `URL:${LOCATION_WEBSITE}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      downloadIcs.href = url;
+    }
+
     // Automatisches Eintragen ins Google Sheet über die Web-App-URL
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -657,6 +769,7 @@
           body: formData
         });
 
+        buildIcsAndSummary(formData);
         formWrapper.classList.add('hidden');
         successBox.classList.remove('hidden');
       } catch (error) {
