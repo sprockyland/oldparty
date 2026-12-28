@@ -56,7 +56,6 @@
       overflow: hidden;
     }
 
-    /* Schmaler Akzentstreifen ganz oben auf der Karte */
     .container::before {
       content: "";
       position: absolute;
@@ -201,7 +200,7 @@
       border-color: var(--accent);
     }
 
-    /* Formular-Elemente – deutlich erkennbar & kontrastreich */
+    /* Formular-Elemente */
     label {
       display: block;
       margin-top: 1.15rem;
@@ -345,7 +344,7 @@
       color: #e2e8f0;
     }
 
-    /* Submit Button & Kalender Button */
+    /* Submit & Kalender Button */
     button[type="submit"],
     .ics-btn {
       width: 100%;
@@ -487,8 +486,8 @@
         Wirtshaus Heide am Wasser
         <span class="address-text">Johannisthaler Chaussee 87A<br>12487 Berlin</span>
         <div class="location-links">
-          <a class="loc-link" href="https://heide-am-wasser.de/?lang=de" target="_blank" rel="noopener noreferrer">Website</a>
-          <a class="loc-link" href="https://www.google.com/maps?sca_esv=c244231ce7edf9e6&sxsrf=AKL5yDh4mrEE2uwYnlljJwyuj1sUOICfIQ:1798456689201&iflsig=AHSINFcAAAAAazJTgXNwvD7g1QWtijc4bxK3Z-BmmNbw&gs_lp=Egdnd3Mtd2l6IgRoZWlkMgQQIxgnMggQLhiABBixAzIIEC4YgAQYsQMyCxAuGIAEGLEDGIMBMg4QLhiABBjHARivARiOBTIOEC4YgAQYsQMYxwEYrwEyDhAuGIAEGIoFGLEDGIMBMggQABiABBixAzILEAAYgAQYsQMYgwEyCxAuGIAEGLEDGIMBSIZhUMBJWKxQcAJ4AJABAJgBPaAB6gGqAQE0sAEAuAEByAEA-AEBmAIGoAKqAqgCCsICBxAjGOoCGCfCAhoQLhiABBiKBRiNBhixAxiDARjHARivARiOBcICDhAAGIAEGIoFGLEDGIMBwgIFEAAYgATCAhEQLhiABBixAxiDARjHARjRA8ICFBAuGIAEGLEDGIMBGMcBGK8BGI4FwgIOEAAYgAQYsQMYgwEYyQPCAg4QABiABBiKBRiSAxi4BMICCxAAGIAEGIoFGJIDmAMc4gMEGAAgXeIDBBgAIF7iAwQYACBf4gMEGAAgYOIDBBgAIGHiAwQYACBi8QVzzul1WC7IM5IHATagB4g7sgcBNLgHhwLCBwcyLTUuMC4xyAcxgAgB&um=1&ie=UTF-8&fb=1&gl=de&sa=X&geocode=Ka0COLStR6hHMSheSxYydtPf&daddr=Johannisthaler+Ch+87A,+12487+Berlin" target="_blank" rel="noopener noreferrer">Routenplaner</a>
+          <a class="loc-link" href="https://heide-am-wasser.de" target="_blank" rel="noopener noreferrer">Website</a>
+          <a class="loc-link" href="https://maps.google.com/?q=Johannisthaler+Chaussee+87A,+12487+Berlin" target="_blank" rel="noopener noreferrer">Routenplaner</a>
         </div>
       </div>
     </div>
@@ -525,7 +524,7 @@
             <input type="checkbox" id="hotel-bedarf" name="Hotel_Benötigt" value="Ja, bitte um Zimmertipp">
             <span>
               <strong>Schlafplatz gesucht? (Reisebüro „Verfall“)</strong>
-              <span class="hotel-hint">Falls die Heimfahrt nach der Party zu weit ist, spielen wir gern dein persönliches Reisebüro und suchen ein solides Bett in der Nähe raus.<br> <strong>Der Deal:</strong> <br>Wir kümmern uns um die Tipps, du dich ums Auschecken – und die Rechnung geht natürlich auf dich.</span>
+              <span class="hotel-hint">Falls die Heimfahrt nach der Party zu weit ist, spielen wir gern dein persönliches Reisebüro und suchen ein solides Bett in der Nähe raus.<br><strong>Der Deal:</strong><br>Wir kümmern uns um die Tipps, du dich ums Auschecken – und die Rechnung geht natürlich auf dich.</span>
             </span>
           </label>
 
@@ -552,7 +551,7 @@
         </div>
 
         <label for="anmerkungen">Noch irgendwelche Anmerkungen oder Grüße?</label>
-        <textarea id="anmerkungen" name="Anmerkungen" placeholder="z.B. …was ich schon immer loswerden wollte …"></textarea>
+        <textarea id="anmerkungen" name="Anmerkungen" placeholder="z. B. … was ich schon immer loswerden wollte …"></textarea>
 
         <div id="error-box" class="error-msg hidden"></div>
 
@@ -574,8 +573,8 @@
   </main>
 
   <script>
-    const LOCATION_WEBSITE = 'https://heide-am-wasser.de/?lang=de';
-    const LOCATION_MAPS = 'https://www.google.com/maps?sca_esv=c244231ce7edf9e6&sxsrf=AKL5yDh4mrEE2uwYnlljJwyuj1sUOICfIQ:1798456689201&iflsig=AHSINFcAAAAAazJTgXNwvD7g1QWtijc4bxK3Z-BmmNbw&gs_lp=Egdnd3Mtd2l6IgRoZWlkMgQQIxgnMggQLhiABBixAzIIEC4YgAQYsQMyCxAuGIAEGLEDGIMBMg4QLhiABBjHARivARiOBTIOEC4YgAQYsQMYxwEYrwEyDhAuGIAEGIoFGLEDGIMBMggQABiABBixAzILEAAYgAQYsQMYgwEyCxAuGIAEGLEDGIMBSIZhUMBJWKxQcAJ4AJABAJgBPaAB6gGqAQE0sAEAuAEByAEA-AEBmAIGoAKqAqgCCsICBxAjGOoCGCfCAhoQLhiABBiKBRiNBhixAxiDARjHARivARiOBcICDhAAGIAEGIoFGLEDGIMBwgIFEAAYgATCAhEQLhiABBixAxiDARjHARjRA8ICFBAuGIAEGLEDGIMBGMcBGK8BGI4FwgIOEAAYgAQYsQMYgwEYyQPCAg4QABiABBiKBRiSAxi4BMICCxAAGIAEGIoFGJIDmAMc4gMEGAAgXeIDBBgAIF7iAwQYACBf4gMEGAAgYOIDBBgAIGHiAwQYACBi8QVzzul1WC7IM5IHATagB4g7sgcBNLgHhwLCBwcyLTUuMC4xyAcxgAgB&um=1&ie=UTF-8&fb=1&gl=de&sa=X&geocode=Ka0COLStR6hHMSheSxYydtPf&daddr=Johannisthaler+Ch+87A,+12487+Berlin';
+    const LOCATION_WEBSITE = 'https://heide-am-wasser.de';
+    const LOCATION_MAPS = 'https://maps.google.com/?q=Johannisthaler+Chaussee+87A,+12487+Berlin';
 
     // Live-Countdown bis 26.06.2027, 17:00 Uhr MESZ
     const partyDate = new Date('2027-06-26T17:00:00+02:00').getTime();
@@ -703,7 +702,7 @@
       }
       bookingSummary.innerHTML = summaryHtml;
 
-      // Beschreibung für den Kalendereintrag (.ics)
+      // Beschreibung für den Kalendereintrag (.ics) – kurz & sauber lesbar
       const descLines = [
         'Die 119,5 Jahre Party von Sylvia und Jörg!',
         'Start: 17:00 Uhr',
@@ -713,7 +712,7 @@
         'Johannisthaler Chaussee 87A, 12487 Berlin',
         '',
         `Website: ${LOCATION_WEBSITE}`,
-        `Google Routenplaner: ${LOCATION_MAPS}`,
+        `Route: ${LOCATION_MAPS}`,
         '',
         '--- Deine Anmeldung ---',
         `Angemeldet durch: ${hauptgast}`,
@@ -728,7 +727,7 @@
       const dtStamp = now.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
       const uid = `party-119-5-${Date.now()}@sylvia-und-joerg`;
 
-      // 26.06.2027 17:00 Uhr MESZ = 15:00 Uhr UTC (Ende offen, eingetragen bis 23:59 Uhr MESZ = 21:59 Uhr UTC)
+      // 26.06.2027 17:00 Uhr MESZ = 15:00 Uhr UTC (bis 23:59 Uhr MESZ = 21:59 Uhr UTC)
       const icsContent = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
