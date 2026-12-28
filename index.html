@@ -168,11 +168,37 @@
       font-size: 0.82rem;
     }
 
-    .address-placeholder {
+    .address-text {
       display: block;
       color: var(--muted);
       font-size: 0.82rem;
       margin-top: 0.15rem;
+      line-height: 1.4;
+    }
+
+    .location-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.55rem;
+    }
+
+    .loc-link {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #fcd34d;
+      text-decoration: none;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 0.28rem 0.6rem;
+      border-radius: 6px;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .loc-link:hover {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--accent);
     }
 
     /* Formular-Elemente – deutlich erkennbar & kontrastreich */
@@ -430,19 +456,23 @@
 
     <div class="event-info">
       <div>
-        <strong>Wann?</strong><br>
+        <strong>Wann?</strong>
+        Samstag, 26.06.2027<br>
         <span class="event-time">Start: altersgerechte 17:00 Uhr</span>
       </div>
       <div>
         <strong>Wo?</strong>
         Wirtshaus Heide am Wasser
-        <span class="address-placeholder">Johannisthaler Chaussee 87a, 12487 Berlin</span>
+        <span class="address-text">Johannisthaler Chaussee 87A<br>12487 Berlin</span>
+        <div class="location-links">
+          <a class="loc-link" href="https://heide-am-wasser.de/?lang=de" target="_blank" rel="noopener noreferrer">Website</a>
+          <a class="loc-link" href="https://www.google.com/maps?sca_esv=c244231ce7edf9e6&sxsrf=AKL5yDh4mrEE2uwYnlljJwyuj1sUOICfIQ:1798456689201&iflsig=AHSINFcAAAAAazJTgXNwvD7g1QWtijc4bxK3Z-BmmNbw&gs_lp=Egdnd3Mtd2l6IgRoZWlkMgQQIxgnMggQLhiABBixAzIIEC4YgAQYsQMyCxAuGIAEGLEDGIMBMg4QLhiABBjHARivARiOBTIOEC4YgAQYsQMYxwEYrwEyDhAuGIAEGIoFGLEDGIMBMggQABiABBixAzILEAAYgAQYsQMYgwEyCxAuGIAEGLEDGIMBSIZhUMBJWKxQcAJ4AJABAJgBPaAB6gGqAQE0sAEAuAEByAEA-AEBmAIGoAKqAqgCCsICBxAjGOoCGCfCAhoQLhiABBiKBRiNBhixAxiDARjHARivARiOBcICDhAAGIAEGIoFGLEDGIMBwgIFEAAYgATCAhEQLhiABBixAxiDARjHARjRA8ICFBAuGIAEGLEDGIMBGMcBGK8BGI4FwgIOEAAYgAQYsQMYgwEYyQPCAg4QABiABBiKBRiSAxi4BMICCxAAGIAEGIoFGJIDmAMc4gMEGAAgXeIDBBgAIF7iAwQYACBf4gMEGAAgYOIDBBgAIGHiAwQYACBi8QVzzul1WC7IM5IHATagB4g7sgcBNLgHhwLCBwcyLTUuMC4xyAcxgAgB&um=1&ie=UTF-8&fb=1&gl=de&sa=X&geocode=Ka0COLStR6hHMSheSxYydtPf&daddr=Johannisthaler+Ch+87A,+12487+Berlin" target="_blank" rel="noopener noreferrer">Routenplaner</a>
+        </div>
       </div>
     </div>
 
     <div id="form-wrapper">
-      <!-- HIER SPÄTER DEINE GOOGLE WEB-APP-URL (/exec) EINTRAGEN -->
-      <form id="party-form" action="DEINE_GOOGLE_WEB_APP_URL" method="POST">
+      <form id="party-form" action="https://script.google.com/macros/s/AKfycbz-Dmikc_ZocuS9S3NBtA9uRhfJqVIHxXD4sijqceZBgxCkvg6OvISFO9M9n8Cho1PV_Q/exec" method="POST">
 
         <div class="row">
           <div>
@@ -460,7 +490,7 @@
 
         <label for="anzahl">Wie viele Personen schlagen insgesamt auf?</label>
         <select id="anzahl" name="Anzahl_Personen">
-          <option value="1">1 (ich komme alein)</option>
+          <option value="1">1 (ich komme allein)</option>
           <option value="2">2 (ich + 1 Begleitung)</option>
           <option value="3">3 (ich + 2 Begleitungen)</option>
           <option value="4">4 (ich + 3 Begleitungen)</option>
@@ -473,7 +503,7 @@
             <input type="checkbox" id="hotel-bedarf" name="Hotel_Benötigt" value="Ja, bitte um Zimmertipp">
             <span>
               <strong>Schlafplatz gesucht? (Reisebüro „Verfall“)</strong>
-              <span class="hotel-hint">Falls die Heimfahrt nach der Party zu weit ist, spielen wir gern dein persönliches Reisebüro und suchen ein solides Bett in der Nähe raus. <strong>Der Deal:</strong> Wir kümmern uns um die Tipps, du dich ums Auschecken – und die Rechnung geht natürlich auf Dich</span>
+              <span class="hotel-hint">Falls die Heimfahrt nach der Party zu weit ist, spielen wir gern dein persönliches Reisebüro und suchen ein solides Bett in der Nähe raus. <strong>Der Deal:</strong> Wir kümmern uns um die Tipps, du dich ums Auschecken – und die Rechnung geht natürlich auf Dich.</span>
             </span>
           </label>
 
@@ -500,7 +530,7 @@
         </div>
 
         <label for="anmerkungen">Noch irgendwelche Anmerkungen oder Grüße?</label>
-        <textarea id="anmerkungen" name="Anmerkungen" placeholder="z.B. vegetarisches ist klasse, oder was ich schon immer los werden wollte …"></textarea>
+        <textarea id="anmerkungen" name="Anmerkungen" placeholder="z. B. Vegetarisches ist klasse, oder was ich schon immer loswerden wollte …"></textarea>
 
         <div id="error-box" class="error-msg hidden"></div>
 
@@ -611,7 +641,7 @@
     hotelCheckbox.addEventListener('change', updateHotelUI);
     updateHotelUI();
 
-    // Absenden an Google Sheets Web-App (no-cors)
+    // Automatisches Eintragen ins Google Sheet über die Web-App-URL
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       errorBox.classList.add('hidden');
